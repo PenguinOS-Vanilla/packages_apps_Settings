@@ -146,6 +146,7 @@ public class BatteryUsageBreakdownController extends BasePreferenceController
         mHandler.removeCallbacksAndMessages(/* token= */ null);
         mPreferenceCache.clear();
         mRootPreferenceGroup.removeAll();
+        BatteryDiffEntry.clearCache();
     }
 
     @Override
