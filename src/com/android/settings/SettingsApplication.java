@@ -55,6 +55,7 @@ import com.android.settings.network.telephony.TelephonyUtils;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.overlay.FeatureFactoryImpl;
 import com.android.settings.spa.SettingsSpaEnvironment;
+import com.android.settings.widget.SettingsViewOverscroll;
 import com.android.settingslib.applications.AppIconCacheManager;
 import com.android.settingslib.datastore.BackupRestoreStorageManager;
 import com.android.settingslib.metadata.CatalystFlagProvider;
@@ -138,6 +139,7 @@ public class SettingsApplication extends Application {
         }
 
         registerActivityLifecycleCallbacks(new DeveloperOptionsActivityLifecycle());
+        SettingsViewOverscroll.install(this);
 
         MSDLPlayerWrapper.INSTANCE.createPlayer(this);
     }
