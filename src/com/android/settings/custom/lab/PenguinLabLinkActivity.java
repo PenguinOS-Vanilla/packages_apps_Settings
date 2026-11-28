@@ -52,7 +52,8 @@ public class PenguinLabLinkActivity extends SubSettings {
             "com.android.settings.custom.monet.MonetSettings",
             "com.android.settings.fuelgauge.IdleManagerSettings",
             "com.android.settings.fuelgauge.sleepmode.SleepMode",
-            "com.android.settings.fuelgauge.powerinsight.PowerInsightSettings");
+            "com.android.settings.fuelgauge.powerinsight.PowerInsightSettings",
+            "com.android.settings.custom.optimization.AppOptimizationSettings");
 
     @Override
     public Intent getIntent() {

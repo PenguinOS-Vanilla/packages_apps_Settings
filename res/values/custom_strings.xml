@@ -1495,6 +1495,27 @@ When the screen is off, the torch can be enabled with one of the following key c
     <string name="usb_mode_picker_dialog_title">USB mode picker</string>
     <string name="usb_mode_picker_dialog_summary">Show a bottom sheet dialog to select USB connection mode when connected to a device</string>
     <!-- Obscura -->
+
+    <!-- App optimization (Penguin Laboratory) -->
+    <string name="app_optimization_title">App optimization</string>
+    <string name="app_optimization_summary">Compiles the apps you use ahead of time, so they open faster and scroll without just-in-time compiling. Most useful right after installing an update, before Android has optimized apps overnight. Apps you use a lot are compiled fully when the phone is charging or above 25% battery.</string>
+    <string name="app_optimization_run">Optimize apps I use</string>
+    <string name="app_optimization_stop">Stop</string>
+    <string name="app_optimization_refresh">Refresh</string>
+    <string name="app_optimization_show_system">Show system apps</string>
+    <string name="app_optimization_unavailable">App optimization is not available in this build.</string>
+    <string name="app_optimization_not_compiled">Not compiled</string>
+    <string name="app_optimization_state_unknown">State unknown</string>
+    <string name="app_optimization_minutes_used"><xliff:g id="minutes">%d</xliff:g> min in 2 weeks</string>
+    <string name="app_optimization_not_used">Not used in 2 weeks</string>
+    <string name="app_optimization_queued">Queued</string>
+    <string name="app_optimization_compiling">Compiling…</string>
+    <string name="app_optimization_failed">Could not compile</string>
+    <string name="app_optimization_compile">Compile</string>
+    <string name="app_optimization_filter_profile">Profile-guided (recommended)</string>
+    <string name="app_optimization_filter_profile_summary">Compiles the code this app is seen to use. Small and fast.</string>
+    <string name="app_optimization_filter_full">Full</string>
+    <string name="app_optimization_filter_full_summary">Compiles all of the app. Larger, can help apps that stutter while warming up.</string>
 </resources>
 
 
