@@ -94,3 +94,6 @@
 
 # Keep AOSPA settings classes
 -keep public class co.aospa.settings.** { *; }
+
+# Lunaris Bar settings: fragments and preferences are only named from XML.
+-keep class org.lunaris.settings.** { *; }
