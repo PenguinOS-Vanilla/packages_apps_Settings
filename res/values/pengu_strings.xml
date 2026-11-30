@@ -76,6 +76,8 @@
     <string name="dynamic_island_lockscreen_title">Show on lock screen</string>
     <string name="dynamic_island_lockscreen_summary">Keep the island on the lock screen</string>
     <string name="dynamic_island_cards_title">Cards</string>
+    <string name="dynamic_island_cos_glass_title">ColorOS glass cards</string>
+    <string name="dynamic_island_cos_glass_summary">Open cards as ColorOS 17 style frosted glass live cards</string>
     <string name="dynamic_island_cover_cutout_title">Cover camera cutout</string>
     <string name="dynamic_island_cover_cutout_summary">Open cards over the camera instead of below it</string>
     <string name="dynamic_island_card_top_offset_title">Top offset</string>
