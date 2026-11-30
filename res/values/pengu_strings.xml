@@ -75,6 +75,15 @@
     <string name="dynamic_island_events_title">System events</string>
     <string name="dynamic_island_lockscreen_title">Show on lock screen</string>
     <string name="dynamic_island_lockscreen_summary">Keep the island on the lock screen</string>
+    <string name="dynamic_island_cards_title">Cards</string>
+    <string name="dynamic_island_cover_cutout_title">Cover camera cutout</string>
+    <string name="dynamic_island_cover_cutout_summary">Open cards over the camera instead of below it</string>
+    <string name="dynamic_island_card_top_offset_title">Top offset</string>
+    <string name="dynamic_island_card_side_margin_title">Left and right margin</string>
+    <string name="dynamic_island_card_padding_title">Inner padding</string>
+    <string name="dynamic_island_card_padding_summary">Extra space inside the cards</string>
+    <string name="dynamic_island_redesigned_media_title">Redesigned media card</string>
+    <string name="dynamic_island_redesigned_media_summary">Show the playing app and its extra buttons, like favourite and shuffle</string>
     <string name="dynamic_island_battery_title">Charging</string>
     <string name="dynamic_island_battery_summary">Show charging details when a charger is connected</string>
     <string name="dynamic_island_unlock_title">Unlock</string>
