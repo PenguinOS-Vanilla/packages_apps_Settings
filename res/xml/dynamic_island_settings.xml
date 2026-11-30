@@ -92,6 +92,15 @@
             android:dependency="status_bar_show_dynamic_island"
             android:defaultValue="true" />
 
+        <com.android.settings.custom.preference.SystemSettingListPreference
+            android:key="media_waveform_seekbar"
+            android:title="@string/media_seekbar_style_title"
+            android:summary="%s"
+            android:entries="@array/media_seekbar_style_entries"
+            android:entryValues="@array/media_seekbar_style_values"
+            android:defaultValue="0"
+            android:dependency="status_bar_show_dynamic_island" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

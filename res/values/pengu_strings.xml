@@ -76,6 +76,13 @@
     <string name="dynamic_island_lockscreen_title">Show on lock screen</string>
     <string name="dynamic_island_lockscreen_summary">Keep the island on the lock screen</string>
     <string name="dynamic_island_cards_title">Cards</string>
+    <string name="media_seekbar_style_title">Media seekbar style</string>
+    <string name="media_seekbar_style_default">Default</string>
+    <string name="media_seekbar_style_waveform">Waveform</string>
+    <string name="media_seekbar_style_glowing">Glowing</string>
+    <string name="media_seekbar_style_gradient_wave">Gradient wave</string>
+    <string name="media_seekbar_style_cos">COS</string>
+    <string name="media_seekbar_style_comet_trail">Comet trail</string>
     <string name="dynamic_island_cos_glass_title">ColorOS glass cards</string>
     <string name="dynamic_island_cos_glass_summary">Open cards as ColorOS 17 style frosted glass live cards</string>
     <string name="dynamic_island_cover_cutout_title">Cover camera cutout</string>
