@@ -30,6 +30,7 @@ public class PenguinLabLinkActivity extends SubSettings {
             "com.android.settings.network.QsDataUsageSettings",
             "com.android.settings.notification.HeadsUpSettings",
             "com.android.settings.lockscreen.LockScreenWeather",
+            "com.android.settings.lockscreen.LockscreenCarrierSettings",
             "com.android.settings.display.MediaArtSettings",
             "com.android.settings.display.PulseSettings",
             "com.android.settings.lockscreen.WallpaperDepth",

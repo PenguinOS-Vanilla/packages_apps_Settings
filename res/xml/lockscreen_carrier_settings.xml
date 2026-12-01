@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/lockscreen_carrier_title">
+
+    <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        android:key="lockscreen_show_carrier"
+        android:title="@string/lockscreen_show_carrier_title"
+        android:summary="@string/lockscreen_show_carrier_summary"
+        android:defaultValue="true" />
+
+    <EditTextPreference
+        android:key="lockscreen_show_custom_carrier_text"
+        android:title="@string/lockscreen_custom_carrier_text_title"
+        android:summary="@string/lockscreen_custom_carrier_text_summary"
+        android:dialogTitle="@string/lockscreen_custom_carrier_text_title"
+        android:dialogMessage="@string/lockscreen_custom_carrier_text_dialog"
+        android:dependency="lockscreen_show_carrier"
+        android:persistent="false" />
+
+</PreferenceScreen>

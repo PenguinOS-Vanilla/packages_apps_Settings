@@ -1516,9 +1516,12 @@ When the screen is off, the torch can be enabled with one of the following key c
     <string name="app_optimization_filter_profile_summary">Compiles the code this app is seen to use. Small and fast.</string>
     <string name="app_optimization_filter_full">Full</string>
     <string name="app_optimization_filter_full_summary">Compiles all of the app. Larger, can help apps that stutter while warming up.</string>
+
+    <!-- Lock screen carrier label -->
+    <string name="lockscreen_carrier_title">Carrier label</string>
+    <string name="lockscreen_show_carrier_title">Show carrier name</string>
+    <string name="lockscreen_show_carrier_summary">Show the carrier name on the lock screen</string>
+    <string name="lockscreen_custom_carrier_text_title">Custom carrier label</string>
+    <string name="lockscreen_custom_carrier_text_summary">Use the carrier name from the SIM</string>
+    <string name="lockscreen_custom_carrier_text_dialog">Leave empty to use the carrier name from the SIM</string>
 </resources>
-
-
-
-
-
