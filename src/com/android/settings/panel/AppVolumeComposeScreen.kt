@@ -59,38 +59,42 @@ fun AppVolumeComposeContent(
     val audioManager = remember { context.getSystemService(AudioManager::class.java) }
     var appVolumes by remember { mutableStateOf<List<AppVolumeItem>>(emptyList()) }
 
+    // Apps that have played while the panel is open, in the order they first did. An app stays
+    // listed when it goes quiet, so its row does not vanish while the user reaches for it.
+    val shownPackages = remember { mutableListOf<String>() }
+    val labels = remember { mutableMapOf<String, Pair<String, Drawable?>?>() }
+
     fun refreshAppVolumes() {
         if (audioManager == null) return
         val rawVolumes = audioManager.listAppVolumes() ?: emptyList()
         val pm = context.packageManager
-        val list = mutableListOf<AppVolumeItem>()
+        val byPackage = rawVolumes.associateBy { it.packageName }
 
         for (vol in rawVolumes) {
-            if (vol.isActive) {
-                val pkg = vol.packageName
-                val appName = try {
-                    val ai = pm.getApplicationInfo(pkg, PackageManager.MATCH_ANY_USER)
-                    pm.getApplicationLabel(ai).toString()
-                } catch (e: Exception) {
-                    pkg
-                }
-                val icon = try {
-                    pm.getApplicationIcon(pkg)
-                } catch (e: Exception) {
-                    null
-                }
-                list.add(
-                    AppVolumeItem(
-                        packageName = pkg,
-                        appName = appName,
-                        icon = icon,
-                        volume = vol.volume,
-                        isMuted = vol.isMuted
-                    )
-                )
+            if (vol.isActive && vol.packageName !in shownPackages) {
+                shownPackages.add(vol.packageName)
             }
         }
-        appVolumes = list
+        appVolumes = shownPackages.mapNotNull { pkg ->
+            val vol = byPackage[pkg] ?: return@mapNotNull null
+            // Native audio clients such as audioserver have no app to show or control.
+            val label = labels.getOrPut(pkg) {
+                try {
+                    val ai = pm.getApplicationInfo(pkg, PackageManager.MATCH_ANY_USER)
+                    pm.getApplicationLabel(ai).toString() to
+                        runCatching { pm.getApplicationIcon(pkg) }.getOrNull()
+                } catch (e: PackageManager.NameNotFoundException) {
+                    null
+                }
+            } ?: return@mapNotNull null
+            AppVolumeItem(
+                packageName = pkg,
+                appName = label.first,
+                icon = label.second,
+                volume = vol.volume,
+                isMuted = vol.isMuted
+            )
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -148,13 +152,14 @@ fun AppVolumeComposeContent(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 appVolumes.forEach { item ->
-                    AppVolumeRow(
-                        item = item,
-                        onVolumeChange = { newVol ->
-                            audioManager?.setAppVolume(item.packageName, newVol)
-                            refreshAppVolumes()
-                        }
-                    )
+                    key(item.packageName) {
+                        AppVolumeRow(
+                            item = item,
+                            onVolumeChange = { newVol ->
+                                audioManager?.setAppVolume(item.packageName, newVol)
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -189,8 +194,13 @@ private fun AppVolumeRow(
     item: AppVolumeItem,
     onVolumeChange: (Float) -> Unit
 ) {
-    var currentVolume by remember(item.volume) { mutableFloatStateOf(item.volume) }
+    var currentVolume by remember { mutableFloatStateOf(item.volume) }
+    var dragging by remember { mutableStateOf(false) }
     var componentSize by remember { mutableStateOf(IntSize.Zero) }
+    // Follow changes made elsewhere, but never pull the slider from under the finger.
+    LaunchedEffect(item.volume, dragging) {
+        if (!dragging) currentVolume = item.volume
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -238,7 +248,11 @@ private fun AppVolumeRow(
                     }
                 }
                 .pointerInput(Unit) {
-                    detectHorizontalDragGestures { change, _ ->
+                    detectHorizontalDragGestures(
+                        onDragStart = { dragging = true },
+                        onDragEnd = { dragging = false },
+                        onDragCancel = { dragging = false },
+                    ) { change, _ ->
                         change.consume()
                         if (componentSize.width > 0) {
                             val newVol = (change.position.x / componentSize.width.toFloat()).coerceIn(0f, 1f)
