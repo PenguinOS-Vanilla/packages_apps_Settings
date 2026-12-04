@@ -17,10 +17,13 @@
 package com.android.settings.gestures;
 
 import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
 import android.provider.Settings;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
 
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
@@ -35,13 +38,18 @@ public class PickupGestureInsidePreferenceController extends AbstractPreferenceC
         implements PreferenceControllerMixin, OnCheckedChangeListener {
 
     private static final String KEY = "gesture_pick_up";
-    private static final String AMBIENT_KEY = "doze_pick_up_gesture_ambient";
+    // Read by SystemUI (doze/PenguinDozeTap.java); only the icon is kept there, wake and
+    // ambient stay in DOZE_PICK_UP_GESTURE_AMBIENT.
+    private static final String ACTION_KEY = "penguin_doze_pickup_action";
+    private static final int ACTION_ICON = 1;
+    private static final int ACTION_AMBIENT = 2;
+    private static final int ACTION_WAKE = 3;
     private static final String VIBRATE_KEY = "doze_pick_up_gesture_vibrate";
 
     private final boolean mDefault;
     private final Context mContext;
     private MainSwitchPreference mSwitch;
-    private SecureSettingSwitchPreference mAmbientPref;
+    private ListPreference mActionPref;
     private SecureSettingSwitchPreference mVibratePref;
 
     public PickupGestureInsidePreferenceController(Context context) {
@@ -59,7 +67,8 @@ public class PickupGestureInsidePreferenceController extends AbstractPreferenceC
     @Override
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
-        mAmbientPref = screen.findPreference(AMBIENT_KEY);
+        mActionPref = screen.findPreference(ACTION_KEY);
+        setupActionPref();
         mVibratePref = screen.findPreference(VIBRATE_KEY);
         mSwitch = screen.findPreference(getPreferenceKey());
         mSwitch.setOnPreferenceClickListener(preference -> {
@@ -101,9 +110,63 @@ public class PickupGestureInsidePreferenceController extends AbstractPreferenceC
         updateAmbientEnablement(isChecked);
     }
 
+    private void setupActionPref() {
+        if (mActionPref == null) {
+            return;
+        }
+        final boolean icon = hasUdfps();
+        final CharSequence[] entries = new CharSequence[icon ? 3 : 2];
+        final CharSequence[] values = new CharSequence[entries.length];
+        entries[0] = mContext.getString(R.string.penguin_pickup_action_wake);
+        values[0] = String.valueOf(ACTION_WAKE);
+        entries[1] = mContext.getString(R.string.penguin_pickup_action_ambient);
+        values[1] = String.valueOf(ACTION_AMBIENT);
+        if (icon) {
+            entries[2] = mContext.getString(R.string.penguin_pickup_action_icon);
+            values[2] = String.valueOf(ACTION_ICON);
+        }
+        mActionPref.setEntries(entries);
+        mActionPref.setEntryValues(values);
+        mActionPref.setValue(String.valueOf(currentAction(icon)));
+        mActionPref.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+        mActionPref.setOnPreferenceChangeListener((preference, value) -> {
+            final int action = Integer.parseInt((String) value);
+            Settings.Secure.putInt(mContext.getContentResolver(), ACTION_KEY, action);
+            Settings.Secure.putInt(mContext.getContentResolver(),
+                    Settings.Secure.DOZE_PICK_UP_GESTURE_AMBIENT,
+                    action == ACTION_AMBIENT ? 1 : 0);
+            return true;
+        });
+    }
+
+    private int currentAction(boolean icon) {
+        if (icon && Settings.Secure.getInt(mContext.getContentResolver(), ACTION_KEY, 0)
+                == ACTION_ICON) {
+            return ACTION_ICON;
+        }
+        return Settings.Secure.getInt(mContext.getContentResolver(),
+                Settings.Secure.DOZE_PICK_UP_GESTURE_AMBIENT, 0) == 1
+                ? ACTION_AMBIENT : ACTION_WAKE;
+    }
+
+    private boolean hasUdfps() {
+        final FingerprintManager fingerprint =
+                mContext.getSystemService(FingerprintManager.class);
+        if (fingerprint == null) {
+            return false;
+        }
+        for (FingerprintSensorPropertiesInternal props
+                : fingerprint.getSensorPropertiesInternal()) {
+            if (props.isAnyUdfpsType()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void updateAmbientEnablement(boolean enabled) {
-        if (mAmbientPref != null) {
-            mAmbientPref.setEnabled(enabled);
+        if (mActionPref != null) {
+            mActionPref.setEnabled(enabled);
         }
         if (mVibratePref != null) {
             mVibratePref.setEnabled(enabled);

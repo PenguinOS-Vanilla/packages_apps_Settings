@@ -36,11 +36,10 @@
         android:key="ambient_display_pickup"
         android:title="@string/ambient_display_pickup_summary" />
 
-    <com.android.settings.custom.preference.SecureSettingSwitchPreference
-        android:key="doze_pick_up_gesture_ambient"
-        android:title="@string/doze_gesture_ambient_title"
-        android:summary="@string/doze_gesture_ambient_summary"
-        android:defaultValue="false" />
+    <ListPreference
+        android:key="penguin_doze_pickup_action"
+        android:title="@string/penguin_pickup_action_title"
+        android:persistent="false" />
 
     <com.android.settings.custom.preference.SecureSettingSwitchPreference
         android:key="doze_pick_up_gesture_vibrate"

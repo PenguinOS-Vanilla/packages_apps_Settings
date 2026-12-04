@@ -13,4 +13,9 @@
 
     <!-- Screen-off gestures: double tap while single tap on the dark screen (Laboratory > Styles) is on -->
     <string name="gestures_double_tap_single_tap_on_summary">Off while a single tap on the dark screen is on</string>
+    <!-- Lift to check phone: what lifting does -->
+    <string name="penguin_pickup_action_title">When lifted</string>
+    <string name="penguin_pickup_action_wake">Wake the screen</string>
+    <string name="penguin_pickup_action_ambient">Show ambient display</string>
+    <string name="penguin_pickup_action_icon">Show the fingerprint icon</string>
 </resources>
