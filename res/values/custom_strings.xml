@@ -1524,4 +1524,8 @@ When the screen is off, the torch can be enabled with one of the following key c
     <string name="lockscreen_custom_carrier_text_title">Custom carrier label</string>
     <string name="lockscreen_custom_carrier_text_summary">Use the carrier name from the SIM</string>
     <string name="lockscreen_custom_carrier_text_dialog">Leave empty to use the carrier name from the SIM</string>
+
+    <!-- Experimental multichannel Dolby Atmos -->
+    <string name="atmos_multichannel_output_title">Multichannel Dolby Atmos (experimental)</string>
+    <string name="atmos_multichannel_output_summary">Let music apps send Dolby Atmos tracks as multichannel audio to spatial audio instead of a stereo headphone mix. Restart the music app after changing this. Turn it off if Atmos tracks play silent or sound wrong.</string>
 </resources>

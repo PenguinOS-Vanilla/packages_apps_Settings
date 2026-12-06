@@ -235,6 +235,14 @@
             android:order="-107"
             settings:controller="com.android.settings.notification.SpatialAudioParentPreferenceController"/>
 
+        <!-- Experimental: multichannel Dolby Atmos for the spatializer -->
+        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+            android:key="atmos_multichannel_output"
+            android:title="@string/atmos_multichannel_output_title"
+            android:summary="@string/atmos_multichannel_output_summary"
+            android:defaultValue="false"
+            android:order="-106"/>
+
         <Preference
             android:key="media_controls"
             android:title="@string/media_controls_title"
