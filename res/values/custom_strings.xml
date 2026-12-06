@@ -1524,4 +1524,7 @@ When the screen is off, the torch can be enabled with one of the following key c
     <string name="lockscreen_custom_carrier_text_title">Custom carrier label</string>
     <string name="lockscreen_custom_carrier_text_summary">Use the carrier name from the SIM</string>
     <string name="lockscreen_custom_carrier_text_dialog">Leave empty to use the carrier name from the SIM</string>
+    <!-- Spatial audio: stereo -->
+    <string name="spatial_audio_stereo_title">Spatialize stereo audio</string>
+    <string name="spatial_audio_stereo_summary">Also give stereo music and video the spatial audio effect, not only surround sound. Applies to audio started after changing this.</string>
 </resources>

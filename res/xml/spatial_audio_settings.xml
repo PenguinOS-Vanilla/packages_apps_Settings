@@ -35,6 +35,13 @@
         android:title="@string/spatial_audio_wired_headphones"
         settings:controller="com.android.settings.notification.SpatialAudioWiredHeadphonesController"/>
 
+    <!-- Routes stereo tracks through the spatializer too (AudioService sets the property) -->
+    <com.android.settings.custom.preference.GlobalSettingSwitchPreference
+        android:key="spatial_audio_stereo"
+        android:title="@string/spatial_audio_stereo_title"
+        android:summary="@string/spatial_audio_stereo_summary"
+        android:defaultValue="false"/>
+
     <com.android.settingslib.widget.FooterPreference
         android:key="spatial_audio_footer"
         android:title="@string/spatial_audio_footer_title"
