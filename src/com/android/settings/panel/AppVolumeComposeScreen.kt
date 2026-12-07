@@ -63,6 +63,9 @@ fun AppVolumeComposeContent(
     // listed when it goes quiet, so its row does not vanish while the user reaches for it.
     val shownPackages = remember { mutableListOf<String>() }
     val labels = remember { mutableMapOf<String, Pair<String, Drawable?>?>() }
+    // The last volume and mute state of each shown app. Games open and close their audio tracks
+    // as they play, so a running app can be missing from a refresh; its row keeps these.
+    val lastVolumes = remember { mutableMapOf<String, Pair<Float, Boolean>>() }
 
     fun refreshAppVolumes() {
         if (audioManager == null) return
@@ -75,8 +78,11 @@ fun AppVolumeComposeContent(
                 shownPackages.add(vol.packageName)
             }
         }
+        for ((pkg, vol) in byPackage) {
+            if (pkg in shownPackages) lastVolumes[pkg] = vol.volume to vol.isMuted
+        }
         appVolumes = shownPackages.mapNotNull { pkg ->
-            val vol = byPackage[pkg] ?: return@mapNotNull null
+            val (volume, muted) = lastVolumes[pkg] ?: return@mapNotNull null
             // Native audio clients such as audioserver have no app to show or control.
             val label = labels.getOrPut(pkg) {
                 try {
@@ -91,8 +97,8 @@ fun AppVolumeComposeContent(
                 packageName = pkg,
                 appName = label.first,
                 icon = label.second,
-                volume = vol.volume,
-                isMuted = vol.isMuted
+                volume = volume,
+                isMuted = muted
             )
         }
     }
@@ -157,6 +163,7 @@ fun AppVolumeComposeContent(
                             item = item,
                             onVolumeChange = { newVol ->
                                 audioManager?.setAppVolume(item.packageName, newVol)
+                                lastVolumes[item.packageName] = newVol to item.isMuted
                             }
                         )
                     }
