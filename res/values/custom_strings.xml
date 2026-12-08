@@ -309,6 +309,17 @@
     <string name="network_traffic_display_style_title">Display style</string>
     <string name="network_traffic_display_style_combined">Combined (total)</string>
     <string name="network_traffic_display_style_separate">Separate (upload/download)</string>
+    <string name="network_speed_enabled_title">Show network speed</string>
+    <string name="network_speed_enabled_summary">Real-time network speed among the status bar icons and in the quick settings header. It folds into the overflow dot when there is no room.</string>
+    <string name="network_speed_refresh_interval_title">Refresh interval</string>
+    <plurals name="network_speed_refresh_interval_summary">
+        <item quantity="one">Every %d second</item>
+        <item quantity="other">Every %d seconds</item>
+    </plurals>
+    <string name="network_speed_auto_hide_summary">Hide the speed when nothing is being sent or received</string>
+    <string name="network_speed_layout_title">Text layout</string>
+    <string name="network_speed_layout_single">Single line (unit beside the number)</string>
+    <string name="network_speed_layout_dual">Two lines (unit below the number)</string>
 
     <!-- setting status_bar_shade_split_percentage -->
     <string name="status_bar_shade_split_percentage_title">Shade split ratio</string>

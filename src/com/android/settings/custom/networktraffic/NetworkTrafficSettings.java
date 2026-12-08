@@ -9,6 +9,7 @@ package com.android.settings.custom.networktraffic;
 import android.app.settings.SettingsEnums;
 import android.content.ContentResolver;
 import android.os.Bundle;
+import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.preference.ListPreference;
@@ -19,24 +20,16 @@ import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.widget.SeekBarPreference;
 
+/** The status bar network speed icon: on or off, refresh rate, auto hide and layout. */
 public class NetworkTrafficSettings extends SettingsPreferenceFragment
         implements Preference.OnPreferenceChangeListener {
 
-    private static final String TAG = "NetworkTrafficSettings";
+    private static final int DEFAULT_REFRESH_SECONDS = 4;
 
-    private static final int UNITS_KILOBITS = 0;
-    private static final int UNITS_MEGABITS = 1;
-    private static final int UNITS_KILOBYTES = 2;
-    private static final int UNITS_MEGABYTES = 3;
-    private static final int UNITS_AUTOBYTES = 4;
-
-    private ListPreference mNetTrafficMode;
-    private SwitchPreferenceCompat mNetTrafficAutohide;
-    private ListPreference mNetTrafficUnits;
-    private SeekBarPreference mNetTrafficNumberSize;
-    private SwitchPreferenceCompat mNetTrafficShowUnits;
-    private SeekBarPreference mNetTrafficUnitSize;
-    private ListPreference mNetTrafficDisplayStyle;
+    private SwitchPreferenceCompat mEnabled;
+    private SeekBarPreference mRefresh;
+    private SwitchPreferenceCompat mAutoHide;
+    private ListPreference mLayout;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -44,102 +37,67 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment
         addPreferencesFromResource(R.xml.network_traffic_settings);
         getActivity().setTitle(R.string.network_traffic_settings_title);
 
-        final ContentResolver resolver = getActivity().getContentResolver();
+        mEnabled = findPreference(Settings.System.NETWORK_SPEED_ENABLED);
+        mEnabled.setChecked(get(Settings.System.NETWORK_SPEED_ENABLED, 0) != 0);
+        mEnabled.setOnPreferenceChangeListener(this);
 
-        mNetTrafficMode = findPreference(Settings.Secure.NETWORK_TRAFFIC_MODE);
-        mNetTrafficMode.setOnPreferenceChangeListener(this);
-        int mode = Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_MODE, 0);
-        mNetTrafficMode.setValue(String.valueOf(mode));
+        mRefresh = findPreference(Settings.System.NETWORK_SPEED_REFRESH_INTERVAL);
+        mRefresh.setProgress(Math.max(1, Math.min(6,
+                get(Settings.System.NETWORK_SPEED_REFRESH_INTERVAL, DEFAULT_REFRESH_SECONDS))));
+        mRefresh.setOnPreferenceChangeListener(this);
+        updateRefreshSummary(mRefresh.getProgress());
 
-        mNetTrafficAutohide = findPreference(Settings.Secure.NETWORK_TRAFFIC_AUTOHIDE);
-        mNetTrafficAutohide.setChecked(Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_AUTOHIDE, 0) == 1);
-        mNetTrafficAutohide.setOnPreferenceChangeListener(this);
+        mAutoHide = findPreference(Settings.System.NETWORK_SPEED_AUTO_HIDE);
+        mAutoHide.setChecked(get(Settings.System.NETWORK_SPEED_AUTO_HIDE, 0) != 0);
+        mAutoHide.setOnPreferenceChangeListener(this);
 
-        mNetTrafficUnits = findPreference(Settings.Secure.NETWORK_TRAFFIC_UNITS);
-        mNetTrafficUnits.setOnPreferenceChangeListener(this);
-        int units = Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_UNITS, UNITS_KILOBYTES);
-        mNetTrafficUnits.setValue(String.valueOf(units));
+        mLayout = findPreference(Settings.System.NETWORK_SPEED_LAYOUT);
+        mLayout.setValue(String.valueOf(get(Settings.System.NETWORK_SPEED_LAYOUT, 1)));
+        mLayout.setOnPreferenceChangeListener(this);
 
-        mNetTrafficNumberSize = findPreference(Settings.Secure.NETWORK_TRAFFIC_NUMBER_SIZE);
-        mNetTrafficNumberSize.setProgress(Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_NUMBER_SIZE, 100));
-        mNetTrafficNumberSize.setOnPreferenceChangeListener(this);
+        updateEnabledStates(mEnabled.isChecked());
+    }
 
-        mNetTrafficShowUnits = findPreference(Settings.Secure.NETWORK_TRAFFIC_SHOW_UNITS);
-        mNetTrafficShowUnits.setChecked(Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_SHOW_UNITS, 1) == 1);
-        mNetTrafficShowUnits.setOnPreferenceChangeListener(this);
+    private int get(String key, int def) {
+        return Settings.System.getIntForUser(getContentResolver(), key, def,
+                UserHandle.USER_CURRENT);
+    }
 
-        mNetTrafficUnitSize = findPreference(Settings.Secure.NETWORK_TRAFFIC_UNIT_SIZE);
-        mNetTrafficUnitSize.setProgress(Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_UNIT_SIZE, 100));
-        mNetTrafficUnitSize.setOnPreferenceChangeListener(this);
-
-        mNetTrafficDisplayStyle = findPreference(Settings.Secure.NETWORK_TRAFFIC_DISPLAY_STYLE);
-        mNetTrafficDisplayStyle.setOnPreferenceChangeListener(this);
-        int displayStyle = Settings.Secure.getInt(resolver,
-                Settings.Secure.NETWORK_TRAFFIC_DISPLAY_STYLE, 0);
-        mNetTrafficDisplayStyle.setValue(String.valueOf(displayStyle));
-
-        updateEnabledStates(mode);
+    private void put(String key, int value) {
+        Settings.System.putIntForUser(getContentResolver(), key, value, UserHandle.USER_CURRENT);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        final ContentResolver resolver = getActivity().getContentResolver();
-        if (preference == mNetTrafficMode) {
-            int mode = Integer.parseInt((String) newValue);
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_MODE, mode);
-            updateEnabledStates(mode);
-        } else if (preference == mNetTrafficAutohide) {
-            boolean enabled = (Boolean) newValue;
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_AUTOHIDE, enabled ? 1 : 0);
-        } else if (preference == mNetTrafficUnits) {
-            int units = Integer.parseInt((String) newValue);
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_UNITS, units);
-        } else if (preference == mNetTrafficNumberSize) {
-            int numberSize = (Integer) newValue;
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_NUMBER_SIZE, numberSize);
-        } else if (preference == mNetTrafficShowUnits) {
-            boolean showUnits = (Boolean) newValue;
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_SHOW_UNITS, showUnits ? 1 : 0);
-            updateUnitSliderVisibility(showUnits);
-        } else if (preference == mNetTrafficUnitSize) {
-            int unitSize = (Integer) newValue;
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_UNIT_SIZE, unitSize);
-        } else if (preference == mNetTrafficDisplayStyle) {
-            int displayStyle = Integer.parseInt((String) newValue);
-            Settings.Secure.putInt(resolver,
-                    Settings.Secure.NETWORK_TRAFFIC_DISPLAY_STYLE, displayStyle);
+        if (preference == mEnabled) {
+            boolean on = (Boolean) newValue;
+            put(Settings.System.NETWORK_SPEED_ENABLED, on ? 1 : 0);
+            updateEnabledStates(on);
+        } else if (preference == mRefresh) {
+            int seconds = (Integer) newValue;
+            put(Settings.System.NETWORK_SPEED_REFRESH_INTERVAL, seconds);
+            updateRefreshSummary(seconds);
+        } else if (preference == mAutoHide) {
+            put(Settings.System.NETWORK_SPEED_AUTO_HIDE, (Boolean) newValue ? 1 : 0);
+        } else if (preference == mLayout) {
+            put(Settings.System.NETWORK_SPEED_LAYOUT, Integer.parseInt((String) newValue));
         }
         return true;
+    }
+
+    private void updateRefreshSummary(int seconds) {
+        mRefresh.setSummary(getResources().getQuantityString(
+                R.plurals.network_speed_refresh_interval_summary, seconds, seconds));
+    }
+
+    private void updateEnabledStates(boolean enabled) {
+        mRefresh.setEnabled(enabled);
+        mAutoHide.setEnabled(enabled);
+        mLayout.setEnabled(enabled);
     }
 
     @Override
     public int getMetricsCategory() {
         return SettingsEnums.SETTINGS_SYSTEM_CATEGORY;
-    }
-
-    private void updateEnabledStates(int mode) {
-        final boolean enabled = mode != 0;
-        mNetTrafficAutohide.setEnabled(enabled);
-        mNetTrafficUnits.setEnabled(enabled);
-        mNetTrafficNumberSize.setEnabled(enabled);
-        mNetTrafficShowUnits.setEnabled(enabled);
-        mNetTrafficDisplayStyle.setEnabled(enabled);
-        updateUnitSliderVisibility(enabled && mNetTrafficShowUnits.isChecked());
-    }
-
-    private void updateUnitSliderVisibility(boolean visible) {
-        mNetTrafficUnitSize.setVisible(visible);
     }
 }

@@ -1,60 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      SPDX-FileCopyrightText: 2017-2023 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 Lunaris AOSP
      SPDX-License-Identifier: Apache-2.0
 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <ListPreference
-        android:entries="@array/network_traffic_mode_entries"
-        android:entryValues="@array/network_traffic_mode_values"
-        android:key="network_traffic_mode"
+    <SwitchPreferenceCompat
+        android:key="network_speed_enabled"
         android:persistent="false"
-        android:summary="%s"
-        android:title="@string/network_traffic_mode_title" />
+        android:summary="@string/network_speed_enabled_summary"
+        android:title="@string/network_speed_enabled_title" />
+
+    <com.android.settings.widget.SeekBarPreference
+        android:key="network_speed_refresh_interval"
+        android:title="@string/network_speed_refresh_interval_title"
+        android:max="6"
+        android:min="1"
+        android:persistent="false" />
 
     <SwitchPreferenceCompat
-        android:defaultValue="false"
-        android:key="network_traffic_autohide"
-        android:summary="@string/network_traffic_autohide_summary"
+        android:key="network_speed_auto_hide"
+        android:persistent="false"
+        android:summary="@string/network_speed_auto_hide_summary"
         android:title="@string/network_traffic_autohide" />
 
     <ListPreference
-        android:entries="@array/network_traffic_units_entries"
-        android:entryValues="@array/network_traffic_units_values"
-        android:key="network_traffic_units"
+        android:entries="@array/network_speed_layout_entries"
+        android:entryValues="@array/network_speed_layout_values"
+        android:key="network_speed_layout"
         android:persistent="false"
         android:summary="%s"
-        android:title="@string/network_traffic_units_title" />
-
-    <com.android.settings.widget.SeekBarPreference
-        android:key="network_traffic_number_size"
-        android:title="@string/network_traffic_number_size_title"
-        android:defaultValue="100"
-        android:max="100"
-        android:min="20"
-        android:persistent="false" />
-
-    <SwitchPreferenceCompat
-        android:defaultValue="true"
-        android:key="network_traffic_show_units"
-        android:summary="@string/network_traffic_show_units_summary"
-        android:title="@string/network_traffic_show_units" />
-
-    <com.android.settings.widget.SeekBarPreference
-        android:key="network_traffic_unit_size"
-        android:title="@string/network_traffic_unit_size_title"
-        android:defaultValue="100"
-        android:max="100"
-        android:min="20"
-        android:persistent="false" />
-
-    <ListPreference
-        android:entries="@array/network_traffic_display_style_entries"
-        android:entryValues="@array/network_traffic_display_style_values"
-        android:key="network_traffic_display_style"
-        android:persistent="false"
-        android:summary="%s"
-        android:title="@string/network_traffic_display_style_title" />
+        android:title="@string/network_speed_layout_title" />
 
 </PreferenceScreen>
