@@ -445,6 +445,10 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             return;
         }
 
+        blurView.setupWith(target)
+                .setFrameClearDrawable(getWindow().getDecorView().getBackground())
+                .setBlurRadius(searchBlurRadius(false));
+
         final View cardView = findViewById(R.id.homepage_app_bar_regular_phone_view);
         if (cardView instanceof com.google.android.material.card.MaterialCardView) {
             com.google.android.material.card.MaterialCardView materialCardView =
@@ -516,21 +520,46 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             });
         }
 
-        refreshGlassBackground(blurView);
+        refreshGlassBackground(blurView, false);
     }
 
-    private void refreshGlassBackground(BlurView blurView) {
-        // A solid pill with a shadow, the same as the app drawer search bar of the launcher.
+    private boolean isSearchBlurOn() {
+        final android.view.WindowManager wm = getSystemService(android.view.WindowManager.class);
+        return wm != null && wm.isCrossWindowBlurEnabled();
+    }
+
+    private float searchBlurRadius(boolean focused) {
+        return isSearchBlurOn() ? (focused ? 20f : 14f) : 0f;
+    }
+
+    private void refreshGlassBackground(BlurView blurView, boolean focused) {
+        // The launcher's app drawer search pill: frosted glass over the list, or a solid pill
+        // with a shadow when windows cannot blur.
+        final boolean blur = isSearchBlurOn();
         final boolean night = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        final int surface = getColor(night
+                ? com.android.settingslib.widget.theme.R.color.settingslib_materialColorSurfaceBright
+                : com.android.settingslib.widget.theme.R.color
+                        .settingslib_materialColorSurfaceContainerHigh);
         GradientDrawable pill = new GradientDrawable();
         pill.setShape(GradientDrawable.RECTANGLE);
         pill.setCornerRadius(getResources().getDimension(R.dimen.homepage_search_pill_radius));
-        pill.setColor(getColor(night
-                ? com.android.settingslib.widget.theme.R.color.settingslib_materialColorSurfaceBright
-                : com.android.settingslib.widget.theme.R.color
-                        .settingslib_materialColorSurfaceContainerHigh));
+        pill.setColor(blur
+                ? androidx.core.graphics.ColorUtils.setAlphaComponent(
+                        surface, (int) (255 * (focused ? 0.60f : 0.45f)))
+                : surface);
+        if (blur) {
+            final float density = getResources().getDisplayMetrics().density;
+            final int outline = getColor(
+                    com.android.settingslib.widget.theme.R.color.settingslib_materialColorOutlineVariant);
+            pill.setStroke(Math.max(1, (int) (0.5f * density)),
+                    androidx.core.graphics.ColorUtils.setAlphaComponent(outline, (int) (255 * 0.30f)));
+        }
         blurView.setBackground(pill);
+        // A shadow under translucent glass shows through it as a dark smudge.
+        blurView.setElevation(blur
+                ? 0f : getResources().getDimension(R.dimen.homepage_search_pill_elevation));
         blurView.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
         blurView.setClipToOutline(true);
     }
@@ -544,7 +573,10 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                 .setDuration(220)
                 .setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f))
                 .start();
-                
+
+        refreshGlassBackground(blurView, focused);
+        blurView.setBlurRadius(searchBlurRadius(focused));
+        blurView.invalidate();
     }
 
     private void updateHomepageUI() {
