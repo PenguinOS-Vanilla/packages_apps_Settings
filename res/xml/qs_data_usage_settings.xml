@@ -21,6 +21,12 @@
         android:defaultValue="0"
         android:dependency="qs_show_data_usage" />
 
+    <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        android:key="qs_show_data_usage_tile"
+        android:title="@string/qs_show_data_usage_tile_title"
+        android:summary="@string/qs_show_data_usage_tile_summary"
+        android:defaultValue="true" />
+
     <com.android.settingslib.widget.FooterPreference
         android:key="qs_data_usage_footer"
         android:title="@string/qs_show_data_usage_summary"
