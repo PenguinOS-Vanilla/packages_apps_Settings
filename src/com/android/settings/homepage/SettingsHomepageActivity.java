@@ -25,7 +25,6 @@ import static com.android.settings.SettingsActivity.EXTRA_USER_HANDLE;
 
 import android.animation.LayoutTransition;
 import android.app.ActivityManager;
-import android.app.SearchManager;
 import android.app.settings.SettingsEnums;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -39,7 +38,6 @@ import android.os.Bundle;
 import android.os.Process;
 import android.os.UserHandle;
 import android.os.UserManager;
-import android.speech.RecognizerIntent;
 import android.text.TextUtils;
 import android.util.ArraySet;
 import android.util.FeatureFlagUtils;
@@ -58,8 +56,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.Color;
 import android.view.ViewOutlineProvider;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.graphics.Insets;
 import androidx.core.util.Consumer;
@@ -492,18 +488,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                 searchTitle.setTextColor(onSurfaceVariantColor);
             }
 
-            final ImageView mic = cardView.findViewById(R.id.search_bar_mic);
-            if (mic != null) {
-                final Intent voice = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                final boolean canListen = voice.resolveActivity(getPackageManager()) != null;
-                mic.setVisibility(canListen ? View.VISIBLE : View.GONE);
-                mic.setImageTintList(
-                        android.content.res.ColorStateList.valueOf(onSurfaceVariantColor));
-                mic.setOnClickListener(v -> mVoiceSearch.launch(voice));
-            }
-
             cardView.setFocusable(true);
             cardView.setOnFocusChangeListener((v, hasFocus) -> {
                 animateSearchFocus(blurView, cardView, hasFocus);
@@ -896,23 +880,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     View.SCROLL_CAPTURE_HINT_EXCLUDE_DESCENDANTS);
         }
     }
-
-    private final ActivityResultLauncher<Intent> mVoiceSearch = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() != RESULT_OK || result.getData() == null) {
-                    return;
-                }
-                final java.util.ArrayList<String> words = result.getData()
-                        .getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-                if (words == null || words.isEmpty()) {
-                    return;
-                }
-                final Intent search = FeatureFactory.getFeatureFactory()
-                        .getSearchFeatureProvider()
-                        .buildSearchIntent(this, SettingsEnums.SETTINGS_HOMEPAGE)
-                        .putExtra(SearchManager.QUERY, words.get(0));
-                startActivity(search);
-            });
 
     private int mScrollableBottomPadding = -1;
 

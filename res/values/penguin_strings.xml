@@ -19,5 +19,4 @@
     <string name="penguin_pickup_action_ambient">Show ambient display</string>
     <string name="penguin_pickup_action_icon">Show the fingerprint icon</string>
 
-    <string name="homepage_search_voice">Search by voice</string>
 </resources>
