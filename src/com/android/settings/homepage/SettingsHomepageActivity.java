@@ -25,6 +25,7 @@ import static com.android.settings.SettingsActivity.EXTRA_USER_HANDLE;
 
 import android.animation.LayoutTransition;
 import android.app.ActivityManager;
+import android.app.SearchManager;
 import android.app.settings.SettingsEnums;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -38,6 +39,7 @@ import android.os.Bundle;
 import android.os.Process;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.speech.RecognizerIntent;
 import android.text.TextUtils;
 import android.util.ArraySet;
 import android.util.FeatureFlagUtils;
@@ -53,13 +55,11 @@ import eightbitlab.com.blurview.BlurView;
 import eightbitlab.com.blurview.BlurTarget;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
 import android.view.ViewOutlineProvider;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.graphics.Insets;
 import androidx.core.util.Consumer;
@@ -102,7 +102,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         CategoryMixin.CategoryHandler {
 
     private static final String TAG = "SettingsHomepageActivity";
-    private Drawable mCachedNoiseDrawable;
 
     // Additional extra of Settings#ACTION_SETTINGS_LARGE_SCREEN_DEEP_LINK.
     // Put true value to the intent when startActivity for a deep link intent from this Activity.
@@ -446,26 +445,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             return;
         }
 
-        float blurRadius = 14f;
-        android.view.WindowManager wm = getSystemService(android.view.WindowManager.class);
-        if (wm != null && !wm.isCrossWindowBlurEnabled()) {
-            blurRadius = 0f;
-        }
-
-        Drawable windowBackground = getWindow().getDecorView().getBackground();
-        blurView.setupWith(target)
-                .setFrameClearDrawable(windowBackground)
-                .setBlurRadius(blurRadius);
-
-        blurView.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override
-            public void getOutline(android.view.View view, android.graphics.Outline outline) {
-                int radius = (int) (24 * view.getResources().getDisplayMetrics().density);
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
-            }
-        });
-        blurView.setClipToOutline(true);
-
         final View cardView = findViewById(R.id.homepage_app_bar_regular_phone_view);
         if (cardView instanceof com.google.android.material.card.MaterialCardView) {
             com.google.android.material.card.MaterialCardView materialCardView =
@@ -509,6 +488,18 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                 searchTitle.setTextColor(onSurfaceVariantColor);
             }
 
+            final ImageView mic = cardView.findViewById(R.id.search_bar_mic);
+            if (mic != null) {
+                final Intent voice = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                final boolean canListen = voice.resolveActivity(getPackageManager()) != null;
+                mic.setVisibility(canListen ? View.VISIBLE : View.GONE);
+                mic.setImageTintList(
+                        android.content.res.ColorStateList.valueOf(onSurfaceVariantColor));
+                mic.setOnClickListener(v -> mVoiceSearch.launch(voice));
+            }
+
             cardView.setFocusable(true);
             cardView.setOnFocusChangeListener((v, hasFocus) -> {
                 animateSearchFocus(blurView, cardView, hasFocus);
@@ -525,63 +516,27 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             });
         }
 
-        boolean isBlurEnabled = wm != null && wm.isCrossWindowBlurEnabled();
-        refreshGlassBackground(blurView, isBlurEnabled ? 0.45f : 1.0f);
+        refreshGlassBackground(blurView);
     }
 
-    private void refreshGlassBackground(BlurView blurView, float alpha) {
-        float density = getResources().getDisplayMetrics().density;
-        
-        GradientDrawable glassDrawable = new GradientDrawable();
-        glassDrawable.setShape(GradientDrawable.RECTANGLE);
-        glassDrawable.setCornerRadius(28f * density);
-        
-        // The Material attributes are not set in this theme, so looking them up gave transparent
-        // black: a grey glass on the light theme. The settingslib colours follow the theme.
-        int surfaceColor = getColor(
-                com.android.settingslib.widget.theme.R.color.settingslib_materialColorSurfaceContainerHigh);
-        int tintColor = androidx.core.graphics.ColorUtils.setAlphaComponent(surfaceColor, (int)(255 * alpha));
-        glassDrawable.setColor(tintColor);
-        
-        int outlineColor = getColor(
-                com.android.settingslib.widget.theme.R.color.settingslib_materialColorOutlineVariant);
-        int softOutlineColor = androidx.core.graphics.ColorUtils.setAlphaComponent(outlineColor, (int)(255 * 0.30f));
-        glassDrawable.setStroke((int)(0.5f * density), softOutlineColor);
-        
-        Drawable noiseDrawable = getNoiseDrawable();
-        Drawable[] layers = {glassDrawable, noiseDrawable};
-        LayerDrawable layerDrawable = new LayerDrawable(layers);
-        
-        blurView.setBackground(layerDrawable);
+    private void refreshGlassBackground(BlurView blurView) {
+        // A solid pill with a shadow, the same as the app drawer search bar of the launcher.
+        final boolean night = (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        GradientDrawable pill = new GradientDrawable();
+        pill.setShape(GradientDrawable.RECTANGLE);
+        pill.setCornerRadius(getResources().getDimension(R.dimen.homepage_search_pill_radius));
+        pill.setColor(getColor(night
+                ? com.android.settingslib.widget.theme.R.color.settingslib_materialColorSurfaceBright
+                : com.android.settingslib.widget.theme.R.color
+                        .settingslib_materialColorSurfaceContainerHigh));
+        blurView.setBackground(pill);
         blurView.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
         blurView.setClipToOutline(true);
     }
 
-    private Drawable getNoiseDrawable() {
-        if (mCachedNoiseDrawable == null) {
-            int size = 128;
-            Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-            java.util.Random random = new java.util.Random();
-            for (int y = 0; y < size; y++) {
-                for (int x = 0; x < size; x++) {
-                    int alpha = 1 + random.nextInt(3);
-                    int val = random.nextBoolean() ? 255 : 0;
-                    bitmap.setPixel(x, y, Color.argb(alpha, val, val, val));
-                }
-            }
-            BitmapDrawable drawable = new BitmapDrawable(getResources(), bitmap);
-            drawable.setTileModeXY(Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
-            mCachedNoiseDrawable = drawable;
-        }
-        return mCachedNoiseDrawable;
-    }
-
     private void animateSearchFocus(BlurView blurView, View cardView, boolean focused) {
         float targetScale = focused ? 1.0f : 0.98f;
-        float targetBlur = focused ? 20f : 14f;
-        android.view.WindowManager wm = getSystemService(android.view.WindowManager.class);
-        boolean isBlurEnabled = wm != null && wm.isCrossWindowBlurEnabled();
-        float targetAlpha = isBlurEnabled ? (focused ? 0.60f : 0.45f) : 1.0f;
         
         cardView.animate()
                 .scaleX(targetScale)
@@ -590,14 +545,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                 .setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f))
                 .start();
                 
-        refreshGlassBackground(blurView, targetAlpha);
-        
-        float finalRadius = targetBlur;
-        if (wm != null && !wm.isCrossWindowBlurEnabled()) {
-            finalRadius = 0f;
-        }
-        blurView.setBlurRadius(finalRadius);
-        blurView.invalidate();
     }
 
     private void updateHomepageUI() {
@@ -917,6 +864,23 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     View.SCROLL_CAPTURE_HINT_EXCLUDE_DESCENDANTS);
         }
     }
+
+    private final ActivityResultLauncher<Intent> mVoiceSearch = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() != RESULT_OK || result.getData() == null) {
+                    return;
+                }
+                final java.util.ArrayList<String> words = result.getData()
+                        .getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                if (words == null || words.isEmpty()) {
+                    return;
+                }
+                final Intent search = FeatureFactory.getFeatureFactory()
+                        .getSearchFeatureProvider()
+                        .buildSearchIntent(this, SettingsEnums.SETTINGS_HOMEPAGE)
+                        .putExtra(SearchManager.QUERY, words.get(0));
+                startActivity(search);
+            });
 
     private int mScrollableBottomPadding = -1;
 

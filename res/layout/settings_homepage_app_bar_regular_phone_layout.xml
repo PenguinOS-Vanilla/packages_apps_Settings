@@ -19,8 +19,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/homepage_app_bar_regular_phone_view"
     android:layout_width="match_parent"
-    android:layout_height="48dp"
-    app:cardCornerRadius="24dp"
+    android:layout_height="@dimen/homepage_search_pill_height"
+    app:cardCornerRadius="@dimen/homepage_search_pill_radius"
     app:cardElevation="0dp"
     app:cardBackgroundColor="@android:color/transparent"
     app:strokeWidth="0dp">
@@ -31,34 +31,38 @@
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="8dp"
         android:baselineAligned="false">
 
         <ImageView
             android:id="@+id/imageView"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_gravity="center_vertical"
-            android:alpha="0.6"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_homepage_search"
-            android:tint="#FFFFFF" />
+            android:src="@drawable/ic_homepage_search" />
 
         <TextView
             android:id="@+id/search_bar_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:gravity="center_vertical"
-            android:paddingStart="20dp"
+            android:layout_weight="1"
+            android:paddingStart="12dp"
             android:paddingEnd="8dp"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="@string/search_settings"
-            android:textSize="17sp"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="#FFFFFF"
-            android:alpha="0.6"
-            android:includeFontPadding="false"
-            android:translationY="1dp" />
+            android:textSize="18sp"
+            android:includeFontPadding="false" />
+
+        <ImageView
+            android:id="@+id/search_bar_mic"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/homepage_search_voice"
+            android:src="@drawable/ic_settings_mic"
+            android:visibility="gone" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
