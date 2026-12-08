@@ -33,4 +33,11 @@
         android:summary="%s"
         android:title="@string/network_speed_layout_title" />
 
+    <com.android.settings.widget.SeekBarPreference
+        android:key="network_speed_text_size"
+        android:title="@string/network_speed_text_size_title"
+        android:max="120"
+        android:min="80"
+        android:persistent="false" />
+
 </PreferenceScreen>

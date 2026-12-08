@@ -30,6 +30,7 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment
     private SeekBarPreference mRefresh;
     private SwitchPreferenceCompat mAutoHide;
     private ListPreference mLayout;
+    private SeekBarPreference mTextSize;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -54,6 +55,12 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment
         mLayout = findPreference(Settings.System.NETWORK_SPEED_LAYOUT);
         mLayout.setValue(String.valueOf(get(Settings.System.NETWORK_SPEED_LAYOUT, 1)));
         mLayout.setOnPreferenceChangeListener(this);
+
+        mTextSize = findPreference(Settings.System.NETWORK_SPEED_TEXT_SIZE);
+        mTextSize.setProgress(Math.max(80, Math.min(120,
+                get(Settings.System.NETWORK_SPEED_TEXT_SIZE, 100))));
+        mTextSize.setOnPreferenceChangeListener(this);
+        updateTextSizeSummary(mTextSize.getProgress());
 
         updateEnabledStates(mEnabled.isChecked());
     }
@@ -81,6 +88,10 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment
             put(Settings.System.NETWORK_SPEED_AUTO_HIDE, (Boolean) newValue ? 1 : 0);
         } else if (preference == mLayout) {
             put(Settings.System.NETWORK_SPEED_LAYOUT, Integer.parseInt((String) newValue));
+        } else if (preference == mTextSize) {
+            int percent = (Integer) newValue;
+            put(Settings.System.NETWORK_SPEED_TEXT_SIZE, percent);
+            updateTextSizeSummary(percent);
         }
         return true;
     }
@@ -90,10 +101,15 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment
                 R.plurals.network_speed_refresh_interval_summary, seconds, seconds));
     }
 
+    private void updateTextSizeSummary(int percent) {
+        mTextSize.setSummary(getString(R.string.network_speed_text_size_summary, percent));
+    }
+
     private void updateEnabledStates(boolean enabled) {
         mRefresh.setEnabled(enabled);
         mAutoHide.setEnabled(enabled);
         mLayout.setEnabled(enabled);
+        mTextSize.setEnabled(enabled);
     }
 
     @Override

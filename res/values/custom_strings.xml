@@ -320,6 +320,8 @@
     <string name="network_speed_layout_title">Text layout</string>
     <string name="network_speed_layout_single">Single line (unit beside the number)</string>
     <string name="network_speed_layout_dual">Two lines (unit below the number)</string>
+    <string name="network_speed_text_size_title">Text size</string>
+    <string name="network_speed_text_size_summary"><xliff:g id="percent">%d</xliff:g>%%</string>
 
     <!-- setting status_bar_shade_split_percentage -->
     <string name="status_bar_shade_split_percentage_title">Shade split ratio</string>
