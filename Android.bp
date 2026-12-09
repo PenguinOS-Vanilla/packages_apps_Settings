@@ -129,6 +129,7 @@ android_library {
         // app function dependencies
         "androidx.appsearch_appsearch",
         "androidx.appsearch_appsearch-builtin-types",
+        "androidx.dynamicanimation_dynamicanimation",
         "com.android.extensions.appfunctions.impl",
         "device-state-schema",
         "dynamiccolors",

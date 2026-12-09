@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.Fragment
 import com.android.settings.R
+import com.android.settings.widget.setSettingsContent
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.framework.theme.surfaceTone
 import com.android.settingslib.spa.widget.preference.SwitchPreference
@@ -97,7 +98,7 @@ class BlurSettings : Fragment() {
     ): View {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent {
+            setSettingsContent {
                 SettingsTheme {
                     BlurSettingsScreen()
                 }
