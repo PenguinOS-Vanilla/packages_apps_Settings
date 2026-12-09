@@ -43,6 +43,7 @@ public class PenguinLabLinkActivity extends SubSettings {
             "com.android.settings.sound.CustomVibrationPreferenceFragment",
             "com.android.settings.custom.smartpixel.SmartPixelsSettings",
             "com.android.settings.display.ColorModePreferenceFragment",
+            "com.android.settings.display.ScrollBounceSettings",
             "com.android.settings.system.spoofing.UserSelectedAppSpoofSettings",
             "com.android.settings.system.spoofing.AdvancedAppSpoofSettings",
             "com.android.settings.custom.spoofing.PlayIntegrityFix",
