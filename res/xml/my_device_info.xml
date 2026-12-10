@@ -50,13 +50,23 @@
         android:title="@string/my_device_info_device_details_category_title">
 
         <Preference
+            android:key="penguin_version"
+            android:icon="@drawable/penguin_logo_acc"
+            android:order="5"
+            android:title="@string/penguin_version_title"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.penguin.PenguinVersionPreferenceController"
+            app:layout="@layout/pengu_card_top_abt"/>
+
+        <Preference
             android:key="aospa_version"
             android:icon="@drawable/pegnu_ver"
             android:order="6"
             android:title="@string/aospa_version"
             android:summary="@string/lava_gay"
             android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
-            app:layout="@layout/pengu_card_top_abt"/>
+            app:layout="@layout/pengu_card_mid_abt"/>
 
         <Preference
             android:key="device_model"
@@ -97,6 +107,21 @@
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.penguin.PenguinMaintainerPreferenceController"
             app:layout="@layout/pengu_card_mid_abt"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="penguin_about_category"
+        android:order="100"
+        android:title="@string/penguin_about_category_title">
+
+        <Preference
+            android:key="penguin_team"
+            android:icon="@drawable/penguin_team_acc"
+            android:title="@string/penguin_team_title"
+            android:summary="@string/penguin_team_summary"
+            android:fragment="com.android.settings.deviceinfo.penguin.PenguinTeamFragment"
+            app:layout="@layout/pengu_card_single_abt"/>
 
     </PreferenceCategory>
 </PreferenceScreen>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:key="penguin_team_screen"
+    android:title="@string/penguin_team_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="penguin_team_header"
+        android:layout="@layout/penguin_team_header"
+        android:selectable="false" />
+
+    <!-- Filled in by PenguinTeamFragment -->
+    <PreferenceCategory
+        android:key="penguin_team_members"
+        android:title="@string/penguin_team_members_category" />
+
+    <PreferenceCategory
+        android:key="penguin_team_community"
+        android:title="@string/penguin_team_community_category">
+
+        <Preference
+            android:key="penguin_team_github"
+            android:icon="@drawable/penguin_logo_acc"
+            android:title="@string/penguin_team_github_title"
+            android:summary="@string/penguin_team_github_summary"
+            app:layout="@layout/pengu_card_single_abt">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/Project-PenguinOS" />
+        </Preference>
+    </PreferenceCategory>
+</PreferenceScreen>
