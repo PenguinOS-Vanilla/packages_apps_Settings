@@ -29,6 +29,7 @@ public class DynamicIslandSettings extends SettingsPreferenceFragment {
 
     private static final String KEY_ENGINE = "status_bar_island_engine";
     private static final String KEY_PENGUIN_WIDTH = "status_bar_dynamic_island_penguin_width_scale";
+    private static final String KEY_FLUID_MOTION = "status_bar_dynamic_island_fluid_motion";
     private static final int ENGINE_PENGUIN = 0;
 
     @Override
@@ -57,9 +58,11 @@ public class DynamicIslandSettings extends SettingsPreferenceFragment {
     }
 
     private void updatePenguinOptions(int engine) {
-        Preference width = findPreference(KEY_PENGUIN_WIDTH);
-        if (width != null) {
-            width.setVisible(engine == ENGINE_PENGUIN);
+        for (String key : new String[] {KEY_PENGUIN_WIDTH, KEY_FLUID_MOTION}) {
+            Preference preference = findPreference(key);
+            if (preference != null) {
+                preference.setVisible(engine == ENGINE_PENGUIN);
+            }
         }
     }
 
