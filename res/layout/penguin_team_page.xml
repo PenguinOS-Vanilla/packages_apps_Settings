@@ -121,7 +121,7 @@
         <FrameLayout
             android:id="@+id/penguin_team_designer"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="80dp"
             android:layout_gravity="bottom"
             android:layout_margin="10dp"
             android:clickable="true"
@@ -137,9 +137,9 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:padding="14dp">
+                android:paddingHorizontal="14dp">
 
                 <ImageView
                     android:layout_width="46dp"
