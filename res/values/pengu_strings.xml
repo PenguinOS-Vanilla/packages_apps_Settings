@@ -82,7 +82,7 @@
     <string name="dynamic_island_engine_lunaris">Lunaris Bar</string>
     <string name="dynamic_island_penguin_width_title">Island width</string>
     <string name="dynamic_island_fluid_motion_title">Fluid island motion</string>
-    <string name="dynamic_island_fluid_motion_summary">Cards stretch out of the island and back into it with a springy, blurred morph. Not used with the ColorOS look.</string>
+    <string name="dynamic_island_fluid_motion_summary">Cards stretch out of the island and back into it with a springy, blurred morph.</string>
     <string name="dynamic_island_penguin_width_summary">Make the Penguin island narrower or wider. Its content stays at the edges.</string>
     <string name="dynamic_island_lunaris_bar_summary">Appearance, colors, music, motion and cards of Lunaris Bar</string>
     <string name="media_seekbar_style_title">Media seekbar style</string>
