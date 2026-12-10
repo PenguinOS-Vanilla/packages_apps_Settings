@@ -135,6 +135,12 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/penguin_team_art" />
 
+            <View
+                android:id="@+id/penguin_team_designer_glass"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

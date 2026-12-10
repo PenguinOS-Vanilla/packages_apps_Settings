@@ -28,6 +28,7 @@ import android.widget.Toast;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IdRes;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.android.internal.logging.nano.MetricsProto;
@@ -97,8 +98,8 @@ public class PenguinTeamFragment extends SettingsPreferenceFragment {
                 .setText(getString(R.string.penguin_team_release, version));
         ((TextView) page.findViewById(R.id.penguin_team_android)).setText(getString(
                 R.string.penguin_team_android, Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY));
-        glass(page.findViewById(R.id.penguin_team_release), 30, false);
-        glass(page.findViewById(R.id.penguin_team_mark), 20, false);
+        glass(page.findViewById(R.id.penguin_team_release), 30, null);
+        glass(page.findViewById(R.id.penguin_team_mark), 20, null);
 
         float tintAlpha = getResources().getFloat(R.dimen.penguin_team_tint_alpha);
         for (Member member : TEAM) {
@@ -113,7 +114,7 @@ public class PenguinTeamFragment extends SettingsPreferenceFragment {
             ((TextView) tile.findViewById(R.id.penguin_tile_handle)).setText(member.login);
             tile.setContentDescription(getString(
                     R.string.penguin_team_profile_description, member.name, member.login));
-            glass(tile, 30, true);
+            glass(tile, 30, tile.findViewById(R.id.penguin_tile_glass));
             tile.setOnClickListener(v -> open(GITHUB + member.login));
         }
 
@@ -121,10 +122,8 @@ public class PenguinTeamFragment extends SettingsPreferenceFragment {
         art.setClipToOutline(true);
         art.setOutlineProvider(new RoundOutline(30));
         View designer = page.findViewById(R.id.penguin_team_designer);
-        designer.setForeground(new PenguinGlassDrawable(context, 22, true));
         designer.setBackgroundColor(context.getColor(R.color.penguin_glass_bar));
-        designer.setClipToOutline(true);
-        designer.setOutlineProvider(new RoundOutline(22));
+        glass(designer, 22, page.findViewById(R.id.penguin_team_designer_glass));
         designer.setContentDescription(getString(R.string.penguin_team_profile_description,
                 getString(R.string.penguin_team_name_reze), DESIGNER_LOGIN));
         designer.setOnClickListener(v -> open(GITHUB + DESIGNER_LOGIN));
@@ -133,7 +132,7 @@ public class PenguinTeamFragment extends SettingsPreferenceFragment {
         roundThumb(page.findViewById(R.id.penguin_team_wall_tablet));
 
         View links = page.findViewById(R.id.penguin_team_links);
-        glass(links, 26, false);
+        glass(links, 26, null);
         bindLink(page.findViewById(R.id.penguin_team_website), R.drawable.ic_penguin_logo,
                 R.string.penguin_team_website_title, R.string.penguin_team_website_address,
                 WEBSITE);
@@ -147,18 +146,18 @@ public class PenguinTeamFragment extends SettingsPreferenceFragment {
         ((ImageView) row.findViewById(R.id.penguin_link_icon)).setImageResource(icon);
         ((TextView) row.findViewById(R.id.penguin_link_title)).setText(title);
         ((TextView) row.findViewById(R.id.penguin_link_address)).setText(address);
-        glass(row.findViewById(R.id.penguin_link_icon_frame), 23, false);
+        glass(row.findViewById(R.id.penguin_link_icon_frame), 23, null);
         row.setOnClickListener(v -> open(url));
     }
 
-    /** Glass behind a panel, or over it ({@code veil}) when the panel shows a tint of its own. */
-    private void glass(View view, float radiusDp, boolean veil) {
-        PenguinGlassDrawable drawable = new PenguinGlassDrawable(getPrefContext(), radiusDp, veil);
-        if (veil) {
-            view.setForeground(drawable);
-        } else {
-            view.setBackground(drawable);
-        }
+    /**
+     * Glass behind a panel, or on {@code veil}: a layer between the panel's own tint and its
+     * content, so the frost never washes out the text.
+     */
+    private void glass(View view, float radiusDp, @Nullable View veil) {
+        PenguinGlassDrawable drawable =
+                new PenguinGlassDrawable(getPrefContext(), radiusDp, veil != null);
+        (veil != null ? veil : view).setBackground(drawable);
         view.setClipToOutline(true);
         view.setOutlineProvider(new RoundOutline(radiusDp));
     }
