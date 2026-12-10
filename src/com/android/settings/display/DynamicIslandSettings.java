@@ -18,16 +18,49 @@ package com.android.settings.display;
 
 import android.app.settings.SettingsEnums;
 import android.os.Bundle;
+import android.provider.Settings;
+
+import androidx.preference.Preference;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 
 public class DynamicIslandSettings extends SettingsPreferenceFragment {
 
+    private static final String KEY_ENGINE = "status_bar_island_engine";
+    private static final String KEY_PENGUIN_WIDTH = "status_bar_dynamic_island_penguin_width_scale";
+    private static final int ENGINE_PENGUIN = 0;
+
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.dynamic_island_settings);
+
+        // The width option only applies to the Penguin island; Lunaris Bar has its own.
+        updatePenguinOptions(
+                Settings.System.getInt(getContentResolver(), KEY_ENGINE, ENGINE_PENGUIN));
+        Preference engine = findPreference(KEY_ENGINE);
+        if (engine != null) {
+            Preference.OnPreferenceChangeListener previous = engine.getOnPreferenceChangeListener();
+            engine.setOnPreferenceChangeListener((preference, newValue) -> {
+                if (previous != null && !previous.onPreferenceChange(preference, newValue)) {
+                    return false;
+                }
+                try {
+                    updatePenguinOptions(Integer.parseInt(String.valueOf(newValue)));
+                } catch (NumberFormatException e) {
+                    updatePenguinOptions(ENGINE_PENGUIN);
+                }
+                return true;
+            });
+        }
+    }
+
+    private void updatePenguinOptions(int engine) {
+        Preference width = findPreference(KEY_PENGUIN_WIDTH);
+        if (width != null) {
+            width.setVisible(engine == ENGINE_PENGUIN);
+        }
     }
 
     @Override
