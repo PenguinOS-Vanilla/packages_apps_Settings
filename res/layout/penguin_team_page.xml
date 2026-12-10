@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- About Penguin OS: release, team, design and project links as liquid glass panels.
+     PenguinTeamFragment fills the tiles, applies the glass and wires the links. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/pengu_cardview_padding"
+    android:paddingTop="8dp"
+    android:paddingBottom="32dp">
+
+    <!-- Release -->
+    <LinearLayout
+        android:id="@+id/penguin_team_release"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:padding="18dp">
+
+        <FrameLayout
+            android:id="@+id/penguin_team_mark"
+            android:layout_width="58dp"
+            android:layout_height="58dp">
+
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_penguin_logo"
+                android:tint="?android:attr/textColorPrimary" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/penguin_team_version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/penguin_team_android"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+        <TextView
+            style="@style/PenguinTeamLabel"
+            android:text="@string/penguin_team_members_category" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false">
+
+        <include
+            android:id="@+id/penguin_team_redducc"
+            layout="@layout/penguin_team_tile" />
+
+        <Space
+            android:layout_width="10dp"
+            android:layout_height="0dp" />
+
+        <include
+            android:id="@+id/penguin_team_saikiranworks"
+            layout="@layout/penguin_team_tile" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false">
+
+        <include
+            android:id="@+id/penguin_team_jendermine"
+            layout="@layout/penguin_team_tile" />
+
+        <Space
+            android:layout_width="10dp"
+            android:layout_height="0dp" />
+
+        <include
+            android:id="@+id/penguin_team_venkat3620"
+            layout="@layout/penguin_team_tile" />
+    </LinearLayout>
+
+        <TextView
+            style="@style/PenguinTeamLabel"
+            android:text="@string/penguin_team_design_category" />
+    <FrameLayout
+        android:id="@+id/penguin_team_art"
+        android:layout_width="match_parent"
+        android:layout_height="300dp">
+
+        <ImageView
+            android:id="@+id/penguin_team_art_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/penguin_team_art" />
+
+        <!-- The designer bar: frosted over a blurred copy of the art behind it. -->
+        <FrameLayout
+            android:id="@+id/penguin_team_designer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="10dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/penguin_team_designer_blur"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/penguin_team_art" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/penguin_team_avatar_ring"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/penguin_team_myreze" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+                        android:shadowColor="#59000000"
+                        android:shadowDy="1"
+                        android:shadowRadius="3"
+                        android:text="@string/penguin_team_name_reze"
+                        android:textColor="@android:color/white"
+                        android:textSize="16sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_penguin_github"
+                            android:tint="#D9FFFFFF" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:shadowColor="#59000000"
+                            android:shadowDy="1"
+                            android:shadowRadius="3"
+                            android:text="@string/penguin_team_login_reze"
+                            android:textColor="#D9FFFFFF"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/penguin_team_wall_phone"
+                    android:layout_width="34dp"
+                    android:layout_height="52dp"
+                    android:contentDescription="@string/penguin_team_wall_phone"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/penguin_team_wall_phone" />
+
+                <ImageView
+                    android:id="@+id/penguin_team_wall_tablet"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/penguin_team_wall_tablet"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/penguin_team_wall_tablet" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+        <TextView
+            style="@style/PenguinTeamLabel"
+            android:text="@string/penguin_team_project_category" />
+    <LinearLayout
+        android:id="@+id/penguin_team_links"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/penguin_team_website"
+            layout="@layout/penguin_team_link" />
+
+        <View
+            android:id="@+id/penguin_team_links_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="76dp"
+            android:background="@color/penguin_glass_chip" />
+
+        <include
+            android:id="@+id/penguin_team_github"
+            layout="@layout/penguin_team_link" />
+    </LinearLayout>
+</LinearLayout>

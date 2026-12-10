@@ -8,27 +8,25 @@
     <string name="penguin_version_title">Penguin OS version</string>
     <string name="penguin_version_unknown">Unknown</string>
 
-    <!-- About phone: the team page -->
+    <!-- About phone: the About Penguin OS page -->
     <string name="penguin_about_category_title">Penguin OS</string>
-    <string name="penguin_team_title">About Penguin OS team</string>
-    <string name="penguin_team_summary">Meet the people behind Penguin OS</string>
+    <string name="penguin_team_title">About Penguin OS</string>
+    <string name="penguin_team_summary">The team, the design and where to find Penguin OS</string>
 
-    <!-- Team page header -->
-    <string name="penguin_team_header_title" translatable="false">Penguin OS</string>
-    <string name="penguin_team_header_version">Version <xliff:g id="version" example="17.1">%1$s</xliff:g> · Android <xliff:g id="android" example="17">%2$s</xliff:g></string>
-    <string name="penguin_team_header_tagline">Built with care by a small team of Android enthusiasts.</string>
-
-    <!-- Team page: members -->
-    <string name="penguin_team_members_category">The team</string>
-    <string name="penguin_team_role_founder">Founder &amp; Lead</string>
-    <string name="penguin_team_role_co_lead">Co-lead</string>
-    <string name="penguin_team_role_core">Core</string>
-    <string name="penguin_team_role_designer">Designer</string>
-    <string name="penguin_team_github_handle" translatable="false">@<xliff:g id="login" example="redducc">%1$s</xliff:g></string>
-
-    <!-- Team page: project link -->
-    <string name="penguin_team_community_category">Community</string>
+    <!-- About Penguin OS page -->
+    <string name="penguin_team_release" translatable="false">Penguin OS <xliff:g id="version" example="17.1">%1$s</xliff:g></string>
+    <string name="penguin_team_android">Android <xliff:g id="android" example="17">%1$s</xliff:g></string>
+    <string name="penguin_team_members_category">Team</string>
+    <string name="penguin_team_design_category">Design</string>
+    <string name="penguin_team_project_category">Project</string>
+    <string name="penguin_team_name_reze" translatable="false">Reze</string>
+    <string name="penguin_team_login_reze" translatable="false">myreze</string>
+    <string name="penguin_team_wall_phone">Phone wallpaper</string>
+    <string name="penguin_team_wall_tablet">Tablet wallpaper</string>
+    <string name="penguin_team_website_title">Penguin OS website</string>
+    <string name="penguin_team_website_address" translatable="false">penguinos.in</string>
     <string name="penguin_team_github_title">Penguin OS on GitHub</string>
-    <string name="penguin_team_github_summary" translatable="false">github.com/Project-PenguinOS</string>
+    <string name="penguin_team_github_address" translatable="false">github.com/Project-PenguinOS</string>
+    <string name="penguin_team_profile_description"><xliff:g id="name" example="Reducc">%1$s</xliff:g>, GitHub <xliff:g id="login" example="redducc">%2$s</xliff:g></string>
     <string name="penguin_team_no_browser">No app can open this link</string>
 </resources>
