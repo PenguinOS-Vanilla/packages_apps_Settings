@@ -33,7 +33,7 @@
             android:key="status_bar_dynamic_island_penguin_width_scale"
             android:title="@string/dynamic_island_penguin_width_title"
             android:summary="@string/dynamic_island_penguin_width_summary"
-            android:min="100"
+            android:min="70"
             android:max="140"
             android:defaultValue="100"
             settings:units="%"
