@@ -14,5 +14,5 @@
     <string name="settings_scroll_stretch_summary">How far content can move beyond a scroll edge</string>
     <string name="settings_scroll_velocity_title">Fling response</string>
     <string name="settings_scroll_velocity_summary">How strongly a fling bounces at the end of a list</string>
-    <string name="settings_scroll_bounce_footer">Applies throughout Settings. Changes take effect on your next scroll.</string>
+    <string name="settings_scroll_bounce_footer">Applies to scrolling lists in every app. Changes take effect on your next scroll.</string>
 </resources>
