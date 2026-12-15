@@ -39,6 +39,9 @@
     <string name="dynamic_island_customization_title">Dynamic Island Customization</string>
     <string name="dynamic_island_width_scale_title">Width Scale</string>
     <string name="dynamic_island_height_scale_title">Height Scale</string>
+    <string name="dynamic_island_card_style_title">Card style</string>
+    <string name="dynamic_island_card_style_cos">ColorOS (glass, artwork glow)</string>
+    <string name="dynamic_island_card_style_ios">iOS (pitch black)</string>
     <string name="dynamic_island_popup_color_mode_title">Popup background</string>
     <string name="dynamic_island_popup_color_mode_summary">Choose how expanded popups look: default, blurred wallpaper, or solid black</string>
     <string name="dynamic_island_popup_color_mode_entry_default">Default</string>
@@ -83,6 +86,10 @@
     <string name="dynamic_island_penguin_width_title">Island width</string>
     <string name="dynamic_island_fluid_motion_title">Fluid island motion</string>
     <string name="dynamic_island_fluid_motion_summary">Cards stretch out of the island and back into it with a springy, blurred morph.</string>
+    <string name="dynamic_island_ios_height_title">iOS island height</string>
+    <string name="dynamic_island_ios_height_summary">Make the island as tall as the iPhone\'s, scaled to the screen width.</string>
+    <string name="dynamic_island_covered_icons_dot_title">Dot for hidden icons</string>
+    <string name="dynamic_island_covered_icons_dot_summary">Show a dot beside the island when it covers status bar icons.</string>
     <string name="dynamic_island_penguin_width_summary">Make the Penguin island narrower or wider. Its content stays at the edges.</string>
     <string name="dynamic_island_lunaris_bar_summary">Appearance, colors, music, motion and cards of Lunaris Bar</string>
     <string name="media_seekbar_style_title">Media seekbar style</string>
