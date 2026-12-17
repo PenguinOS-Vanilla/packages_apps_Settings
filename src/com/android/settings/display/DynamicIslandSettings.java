@@ -32,7 +32,17 @@ public class DynamicIslandSettings extends SettingsPreferenceFragment {
     private static final String KEY_FLUID_MOTION = "status_bar_dynamic_island_fluid_motion";
     private static final String KEY_IOS_HEIGHT = "status_bar_dynamic_island_ios_height";
     private static final String KEY_ICONS_DOT = "status_bar_dynamic_island_covered_icons_dot";
+    private static final String KEY_CARD_STYLE = "status_bar_dynamic_island_card_style";
+    private static final String KEY_POPUP_COLOR = "status_bar_dynamic_island_popup_color_mode";
+    private static final String KEY_COS_GLASS = "status_bar_dynamic_island_cos_glass";
+    private static final String KEY_CARD_TOP = "status_bar_dynamic_island_card_top_offset";
+    private static final String KEY_CARD_SIDE = "status_bar_dynamic_island_card_side_margin";
+    private static final String KEY_CARD_PADDING = "status_bar_dynamic_island_card_padding";
     private static final int ENGINE_PENGUIN = 0;
+    private static final int CARD_STYLE_IOS = 1;
+
+    private int mEngine = ENGINE_PENGUIN;
+    private int mCardStyle;
 
     @Override
     public void onCreate(Bundle icicle) {
@@ -57,15 +67,56 @@ public class DynamicIslandSettings extends SettingsPreferenceFragment {
                 return true;
             });
         }
+
+        // The iOS card style draws every card pitch black: no background colour, no glass.
+        updateCardStyleOptions(
+                Settings.System.getInt(getContentResolver(), KEY_CARD_STYLE, 0));
+        Preference cardStyle = findPreference(KEY_CARD_STYLE);
+        if (cardStyle != null) {
+            Preference.OnPreferenceChangeListener previous =
+                    cardStyle.getOnPreferenceChangeListener();
+            cardStyle.setOnPreferenceChangeListener((preference, newValue) -> {
+                if (previous != null && !previous.onPreferenceChange(preference, newValue)) {
+                    return false;
+                }
+                try {
+                    updateCardStyleOptions(Integer.parseInt(String.valueOf(newValue)));
+                } catch (NumberFormatException e) {
+                    updateCardStyleOptions(0);
+                }
+                return true;
+            });
+        }
+    }
+
+    private void updateCardStyleOptions(int style) {
+        mCardStyle = style;
+        updateVisibility();
     }
 
     private void updatePenguinOptions(int engine) {
+        mEngine = engine;
+        updateVisibility();
+    }
+
+    // Card style, glass and card placement only exist in the Penguin island; Lunaris Bar
+    // still reads the popup colour.
+    private void updateVisibility() {
+        final boolean penguin = mEngine == ENGINE_PENGUIN;
+        final boolean ios = penguin && mCardStyle == CARD_STYLE_IOS;
         for (String key : new String[] {
-                KEY_PENGUIN_WIDTH, KEY_FLUID_MOTION, KEY_IOS_HEIGHT, KEY_ICONS_DOT}) {
-            Preference preference = findPreference(key);
-            if (preference != null) {
-                preference.setVisible(engine == ENGINE_PENGUIN);
-            }
+                KEY_PENGUIN_WIDTH, KEY_FLUID_MOTION, KEY_IOS_HEIGHT, KEY_ICONS_DOT,
+                KEY_CARD_STYLE, KEY_CARD_TOP, KEY_CARD_SIDE, KEY_CARD_PADDING}) {
+            setVisible(key, penguin);
+        }
+        setVisible(KEY_COS_GLASS, penguin && !ios);
+        setVisible(KEY_POPUP_COLOR, !ios);
+    }
+
+    private void setVisible(String key, boolean visible) {
+        Preference preference = findPreference(key);
+        if (preference != null) {
+            preference.setVisible(visible);
         }
     }
 
