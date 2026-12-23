@@ -89,4 +89,24 @@
         <item>600000</item>
         <item>1800000</item>
     </string-array>
+
+    <string-array name="dynamic_island_look_entries">
+        <item>@string/dynamic_island_look_capsule</item>
+        <item>@string/dynamic_island_look_lens</item>
+    </string-array>
+
+    <string-array name="dynamic_island_look_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+
+    <string-array name="dynamic_island_lens_alert_entries">
+        <item>@string/dynamic_island_lens_alert_droplet</item>
+        <item>@string/dynamic_island_lens_alert_cord</item>
+    </string-array>
+
+    <string-array name="dynamic_island_lens_alert_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
 </resources>

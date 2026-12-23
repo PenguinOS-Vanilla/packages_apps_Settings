@@ -29,6 +29,31 @@
             android:defaultValue="0"
             android:dependency="status_bar_show_dynamic_island" />
 
+        <com.android.settings.custom.preference.SystemSettingListPreference
+            android:key="status_bar_dynamic_island_style"
+            android:title="@string/dynamic_island_look_title"
+            android:summary="%s"
+            android:entries="@array/dynamic_island_look_entries"
+            android:entryValues="@array/dynamic_island_look_values"
+            android:defaultValue="0"
+            android:dependency="status_bar_show_dynamic_island" />
+
+        <com.android.settings.custom.preference.SystemSettingListPreference
+            android:key="status_bar_dynamic_island_lens_alert"
+            android:title="@string/dynamic_island_lens_alert_title"
+            android:summary="%s"
+            android:entries="@array/dynamic_island_lens_alert_entries"
+            android:entryValues="@array/dynamic_island_lens_alert_values"
+            android:defaultValue="0"
+            android:dependency="status_bar_show_dynamic_island" />
+
+        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+            android:key="status_bar_dynamic_island_lens_aod"
+            android:title="@string/dynamic_island_lens_aod_title"
+            android:summary="@string/dynamic_island_lens_aod_summary"
+            android:dependency="status_bar_show_dynamic_island"
+            android:defaultValue="true" />
+
         <com.android.settings.custom.preference.SystemSettingSeekBarPreference
             android:key="status_bar_dynamic_island_penguin_width_scale"
             android:title="@string/dynamic_island_penguin_width_title"

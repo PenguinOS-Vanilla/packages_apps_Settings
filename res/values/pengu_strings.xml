@@ -160,4 +160,13 @@
     <string name="taskbar_dock_bounce_summary">App icons hop when the pointer moves over them</string>
     <string name="taskbar_dock_blur_title">Blur intensity</string>
     <string name="taskbar_dock_blur_summary">How much the dock\'s glass blurs what is behind it. At 0% it is clear glass, still bending what is behind its rim</string>
+
+    <string name="dynamic_island_look_title">Penguin island look</string>
+    <string name="dynamic_island_look_capsule">Capsule</string>
+    <string name="dynamic_island_look_lens">Lens (ring around the camera)</string>
+    <string name="dynamic_island_lens_alert_title">Lens notifications</string>
+    <string name="dynamic_island_lens_alert_droplet">Droplet card</string>
+    <string name="dynamic_island_lens_alert_cord">Pull cord</string>
+    <string name="dynamic_island_lens_aod_title">Ring on always-on display</string>
+    <string name="dynamic_island_lens_aod_summary">Breathes in the colour of the newest notification, with a dot for each other app</string>
 </resources>
