@@ -536,8 +536,8 @@
     <string name="display_icon_summary">Display icons along with level &amp; temperature</string>
 
     <!-- Pocket mode -->
-    <string name="pocket_judge_title">Pocket detection</string>
-    <string name="pocket_judge_summary">Block screen and button inputs when device is in pocket</string>
+    <string name="pocket_judge_title">Pocket mode</string>
+    <string name="pocket_judge_summary">Lock touch gestures when placed in a pocket</string>
 
     <!-- Idle Manager -->
     <string name="idle_manager_title">Idle Manager</string>
