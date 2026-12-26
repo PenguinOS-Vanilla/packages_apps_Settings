@@ -43,7 +43,7 @@ public class PocketJudgePreferenceController extends AbstractPreferenceControlle
     @Override
     public void updateState(Preference preference) {
         int pocketJudgeValue = Settings.System.getInt(mContext.getContentResolver(),
-                POCKET_JUDGE, 0);
+                POCKET_JUDGE, 1);
         ((SwitchPreferenceCompat) preference).setChecked(pocketJudgeValue != 0);
     }
 
