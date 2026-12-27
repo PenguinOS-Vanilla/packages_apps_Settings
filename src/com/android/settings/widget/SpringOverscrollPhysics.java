@@ -7,7 +7,7 @@ package com.android.settings.widget;
 
 public final class SpringOverscrollPhysics {
     public static final SpringOverscrollPhysics DEFAULT =
-            new SpringOverscrollPhysics(true, 200f, 0.5f, 0.15f, 0.25f);
+            new SpringOverscrollPhysics(true, 200f, 1f, 0.3f, 0.25f);
 
     public final boolean enabled;
     public final float stiffness;

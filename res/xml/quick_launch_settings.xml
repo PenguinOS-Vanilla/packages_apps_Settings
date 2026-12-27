@@ -37,7 +37,7 @@
         android:title="@string/quick_launch_hold_time_title"
         android:summary="@string/quick_launch_hold_time_summary"
         android:defaultValue="500"
-        android:max="1500"
+        android:max="3000"
         settings:seekBarIncrement="50"
         settings:min="200"
         settings:units="@string/unit_milliseconds" />

@@ -27,7 +27,7 @@
         android:title="@string/settings_scroll_damping_title"
         android:summary="@string/settings_scroll_damping_summary"
         android:dependency="settings_spring_scroll"
-        android:defaultValue="50"
+        android:defaultValue="100"
         android:max="100"
         settings:min="20"
         settings:units="%" />
@@ -37,7 +37,7 @@
         android:title="@string/settings_scroll_stretch_title"
         android:summary="@string/settings_scroll_stretch_summary"
         android:dependency="settings_spring_scroll"
-        android:defaultValue="15"
+        android:defaultValue="30"
         android:max="30"
         settings:min="5"
         settings:units="%" />

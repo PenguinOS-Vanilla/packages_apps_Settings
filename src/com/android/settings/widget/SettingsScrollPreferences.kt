@@ -29,8 +29,8 @@ object SettingsScrollPreferences {
                 current = SpringOverscrollPhysics(
                     Settings.System.getInt(resolver, "settings_spring_scroll", 1) != 0,
                     int("settings_scroll_stiffness", 200, 50, 1000).toFloat(),
-                    int("settings_scroll_damping", 50, 20, 100) / 100f,
-                    int("settings_scroll_stretch", 15, 5, 30) / 100f,
+                    int("settings_scroll_damping", 100, 20, 100) / 100f,
+                    int("settings_scroll_stretch", 30, 5, 30) / 100f,
                     int("settings_scroll_velocity", 25, 0, 100) / 100f,
                 )
             }

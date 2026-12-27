@@ -421,12 +421,14 @@
         <item>@string/default_value</item>
         <item>@string/accent_color</item>
         <item>@string/custom_color</item>
+        <item>@string/wallpaper_color</item>
     </string-array>
 
     <string-array name="lockscreen_custom_clock_color_mode_values" translatable="false">
         <item>default</item>
         <item>accent</item>
         <item>custom</item>
+        <item>wallpaper</item>
     </string-array>
 
     <!-- QS Data usage window -->

@@ -86,6 +86,8 @@
     <string name="dynamic_island_penguin_width_title">Island width</string>
     <string name="dynamic_island_fluid_motion_title">Fluid island motion</string>
     <string name="dynamic_island_fluid_motion_summary">Cards stretch out of the island and back into it with a springy, blurred morph.</string>
+    <string name="dynamic_island_progress_rim_title">Progress border</string>
+    <string name="dynamic_island_progress_rim_summary">Music, timers, deliveries and downloads draw their progress around the island.</string>
     <string name="dynamic_island_ios_height_title">iOS island height</string>
     <string name="dynamic_island_ios_height_summary">Make the island as tall as the iPhone\'s, scaled to the screen width.</string>
     <string name="dynamic_island_covered_icons_dot_title">Dot for hidden icons</string>
